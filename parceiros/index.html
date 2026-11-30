@@ -16,15 +16,20 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@500&display=swap">
 <link rel="stylesheet" href="/css/base.css?v=1">
-<link rel="stylesheet" href="/css/parceiros.css?v=1">
+<link rel="stylesheet" href="/css/parceiros.css?v=202611302000">
 </head>
 <body>
 
 <div class="grade-fundo" aria-hidden="true"></div>
 
 <header class="topo">
-  <a href="/"><img src="/assets/img/logo-branco.png" alt="CIT Agency" width="720" height="593"></a>
-  <a class="topo-contato" href="#contato">Falar com a gente</a>
+  <div class="topo-linha">
+    <a href="/"><img src="/assets/img/logo-branco.png" alt="CIT Agency" width="720" height="593"></a>
+    <nav class="atalhos" aria-label="Seções">
+      <a href="#numeros">Números</a><a href="#quem-somos">DNA</a><a href="#historia">História</a><a href="#cases">Cases</a><a href="#calendario">2027</a><a href="#parcerias">Parcerias</a>
+    </nav>
+    <a class="topo-contato" href="#contato">Falar com a gente</a>
+  </div>
 </header>
 
 <main>
@@ -42,7 +47,7 @@
   </section>
 
   <!-- 2. Números -->
-  <section class="numeros-faixa" aria-label="Números da CIT">
+  <section class="numeros-faixa" id="numeros" aria-label="Números da CIT">
     <dl class="numeros-p">
       <div><dd><span class="conta" data-ate="5">5</span>º</dd><dt>ano de operação</dt></div>
       <div><dd>+<span class="conta" data-ate="100">100</span></dd><dt>eventos entregues</dt></div>
@@ -64,34 +69,28 @@
       <li><span class="n">03</span><h3>Marketing</h3><p>Lançamentos, pré-venda e comunidades que criam desejo antes do evento.</p></li>
       <li><span class="n">04</span><h3>Pessoas</h3><p>Público qualificado, equipe e parceiros que fazem a noite acontecer.</p></li>
     </ul>
-  </section>
-
-  <!-- 4. Pioneirismo -->
-  <section class="bloco bloco-alt" aria-labelledby="t-pioneiros">
-    <div class="cabeca">
-      <p class="rotulo">Pioneirismo</p>
-      <h2 id="t-pioneiros">Quando a tendência chega, a gente já fez</h2>
-      <p>Acompanhamos o mercado de perto e saímos na frente com as ideias. Algumas que começaram com a CIT no Espírito Santo:</p>
-    </div>
-    <ul class="primeiros">
+    <div class="pioneiros">
+      <h3>Quando a tendência chega, a gente já fez</h3>
+      <ul class="primeiros">
       <li><strong>Primeira festa full open bar premium do ES</strong><span>Mixed, com 4 edições entregues.</span></li>
       <li><strong>Pré-venda e comunidades no WhatsApp</strong><span>Lançamentos que esgotam lotes e criam público fiel antes do evento.</span></li>
       <li><strong>Eventos de wellness como pré-evento</strong><span>Mini eventos que viraram o aquecimento das grandes festas.</span></li>
     </ul>
+    </div>
   </section>
 
   <!-- 5. História -->
-  <section class="bloco" aria-labelledby="t-historia">
+  <section class="bloco" id="historia" aria-labelledby="t-historia">
     <div class="cabeca">
       <p class="rotulo">Nossa caminhada</p>
       <h2 id="t-historia">De 2022 até aqui</h2>
     </div>
     <ol class="linha-tempo">
       <li><span class="quando">2022</span><h3>Nasce a CIT Agency</h3><p>Uma produtora com a ideia de que evento é experiência.</p></li>
-      <li><span class="quando">Marco</span><h3>Mixed</h3><p>A primeira festa full open bar premium do Espírito Santo. 4 edições.</p></li>
-      <li><span class="quando">Marco</span><h3>Weekend Pedra Azul</h3><p>Case de sucesso nas Montanhas Capixabas. 4 edições e 3.000 pessoas.</p></li>
-      <li><span class="quando">Marco</span><h3>Pontal Weekend</h3><p>Pôr do sol, mar e line-up. 4 edições e 1.500 pessoas.</p></li>
-      <li><span class="quando">Marco</span><h3>Feijoada do Panda</h3><p>Nosso primeiro evento para 6.000 pessoas.</p></li>
+      <li><span class="quando">2023</span><h3>Mixed</h3><p>A primeira festa full open bar premium do Espírito Santo. 4 edições.</p></li>
+      <li><span class="quando">2024</span><h3>Weekend Pedra Azul</h3><p>Case de sucesso nas Montanhas Capixabas. 4 edições e 3.000 pessoas.</p></li>
+      <li><span class="quando">2024</span><h3>Pontal Weekend</h3><p>Pôr do sol, mar e line-up. 4 edições e 1.500 pessoas.</p></li>
+      <li><span class="quando">2025</span><h3>Feijoada do Panda</h3><p>Nosso primeiro evento para 6.000 pessoas.</p></li>
       <li class="agora"><span class="quando">2027</span><h3>5º ano de operação</h3><p>Novos formatos, novas cidades e um calendário cheio.</p></li>
     </ol>
   </section>
@@ -131,10 +130,11 @@
       <h2 id="t-2027">2027 com a CIT</h2>
     </div>
     <ol class="calendario-2027" id="lista-2027"></ol>
+    <p class="cal-abertos" id="cal-abertos" hidden></p>
   </section>
 
   <!-- 9. O que entregamos -->
-  <section class="bloco" aria-labelledby="t-entrega">
+  <section class="bloco" id="parcerias" aria-labelledby="t-entrega">
     <div class="cabeca">
       <p class="rotulo">Parcerias</p>
       <h2 id="t-entrega">O que sua marca ganha com a CIT</h2>
@@ -235,11 +235,12 @@
       .then(function (d) {
         var lista = document.getElementById('lista-2027');
         function el(t, c, x) { var n = document.createElement(t); if (c) n.className = c; if (x != null) n.textContent = x; return n; }
+        var abertos = [];
         (d.meses || []).forEach(function (m) {
-          var li = el('li', m.eventos.length ? 'mes' : 'mes livre');
-          li.appendChild(el('h3', 'mes-nome', m.mes));
+          if (!m.eventos.length) { abertos.push(m.mes.toLowerCase()); return; }
+          var li = el('li', 'mes');
+          li.appendChild(el('span', 'mes-nome', m.mes.slice(0, 3)));
           var ul = el('ul', 'mes-eventos');
-          if (!m.eventos.length) ul.appendChild(el('li', 'aberto', 'Datas abertas para novos projetos'));
           m.eventos.forEach(function (ev) {
             var e = el('li');
             if (ev.dia) e.appendChild(el('span', 'dia', ev.dia));
@@ -250,6 +251,11 @@
           li.appendChild(ul);
           lista.appendChild(li);
         });
+        if (abertos.length) {
+          var ab = document.getElementById('cal-abertos');
+          ab.textContent = 'Datas abertas para novos projetos: ' + abertos.join(', ').replace(/, ([^,]*)$/, ' e $1') + '.';
+          ab.hidden = false;
+        }
         if (lista.children.length) document.getElementById('calendario').hidden = false;
       })
       .catch(function () {});
