@@ -222,3 +222,23 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .entregas article { padding: 18px; gap: 10px; }
 .entregas li { font-size: .92rem; }
 .contato { padding-block: 64px; }
+
+/* Versão em PDF (impressão): sem menu fixo, sem animações, blocos sem quebra no meio */
+@media print {
+  @page { size: A4; margin: 0; }
+  html, body { background: #050505 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .topo { position: static; }
+  .atalhos, .topo-contato, .abertura-acoes, .gota, .baixar-pdf { display: none !important; }
+  .grade-fundo { position: absolute; }
+  .vai-surgir { transform: none !important; }
+  .marcas-trilho { animation: none !important; flex-wrap: wrap; row-gap: 14px; } .marcas-trilho[aria-hidden] { display: none; }
+  .marcas-faixa { -webkit-mask-image: none; mask-image: none; }
+  .marcas-trilho { flex: 1 1 100% !important; flex-wrap: wrap !important; padding-right: 0 !important; gap: 14px 32px !important; }
+  .bloco, .numeros-faixa { break-inside: avoid; }
+  .abertura h1 span { background: none !important; color: #BDBDBD !important; animation: none !important; }
+  body { padding: 28px 36px; }
+  .grade-fundo { display: none; }
+  .contato { padding-block: 40px; }
+  .pilares li, .case-p, .andamento li, .entregas article, .calendario-2027 .mes, .linha-tempo li { break-inside: avoid; }
+}
+.baixar-pdf { display: inline-flex; align-items: center; gap: 8px; }
