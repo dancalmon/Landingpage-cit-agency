@@ -262,7 +262,7 @@
         evs.forEach(function (e) {
           var li = document.createElement('li');
           var p = String(e.data || '').split('/');
-          var quando = p.length === 2 ? p[0] + ' ' + MES[Number(p[1]) - 1] : '2026';
+          var quando = p.length === 2 ? p[0].replace(' e ', '–') + ' ' + MES[Number(p[1]) - 1] : '2026';
           li.innerHTML = '<span class="ano-data"></span><div class="ano-info"><strong></strong><span class="ano-local"></span></div><span class="ano-publico"></span>';
           li.querySelector('.ano-data').textContent = quando;
           li.querySelector('strong').textContent = e.nome;
