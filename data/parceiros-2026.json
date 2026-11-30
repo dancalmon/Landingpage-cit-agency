@@ -1,0 +1,49 @@
+{
+  "_como_editar": [
+    "Eventos entregues em 2026, mostrados na página de parceiros na ordem desta lista.",
+    "Cada evento: data (DD/MM, pode ficar vazia), nome, tipo (opcional), local, artistas (opcional) e publico (só número).",
+    "Os totais do topo (eventos, público somado e maior público) são calculados sozinhos."
+  ],
+  "eventos": [
+    {
+      "data": "11/04",
+      "nome": "Day N Night",
+      "tipo": "Label eletrônica",
+      "local": "Aeroporto de Vitória",
+      "artistas": "Maz & Solarce Brothers",
+      "publico": 1500
+    },
+    {
+      "data": "16/05",
+      "nome": "Signature",
+      "tipo": "Label eletrônica",
+      "local": "Tantra Beach Club",
+      "artistas": "Kvsh, Kiko Franco",
+      "publico": 1300
+    },
+    {
+      "data": "30/05",
+      "nome": "Feijoada do Panda",
+      "tipo": "",
+      "local": "Clube Álvares Cabral, Vitória",
+      "artistas": "Panda",
+      "publico": 6000
+    },
+    {
+      "data": "",
+      "nome": "Weekend Pedra Azul",
+      "tipo": "",
+      "local": "Pedra Azul",
+      "artistas": "",
+      "publico": 3000
+    },
+    {
+      "data": "",
+      "nome": "Pontal Weekend",
+      "tipo": "",
+      "local": "Pontal de Ubu",
+      "artistas": "",
+      "publico": 1800
+    }
+  ]
+}

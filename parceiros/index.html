@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@500&display=swap">
 <link rel="stylesheet" href="/css/base.css?v=1">
-<link rel="stylesheet" href="/css/parceiros.css?v=202611302002">
+<link rel="stylesheet" href="/css/parceiros.css?v=202611302014">
 </head>
 <body>
 
@@ -26,7 +26,7 @@
   <div class="topo-linha">
     <a href="/"><img src="/assets/img/logo-branco.png" alt="CIT Agency" width="720" height="593"></a>
     <nav class="atalhos" aria-label="Seções">
-      <a href="#numeros">Números</a><a href="#quem-somos">DNA</a><a href="#historia">História</a><a href="#cases">Cases</a><a href="#calendario">2027</a><a href="#parcerias">Parcerias</a>
+      <a href="#numeros">Números</a><a href="#ano-2026">2026</a><a href="#quem-somos">DNA</a><a href="#historia">História</a><a href="#cases">Cases</a><a href="#calendario">2027</a><a href="#parcerias">Parcerias</a>
     </nav>
     <a class="topo-contato" href="#contato">Falar com a gente</a>
   </div>
@@ -55,6 +55,20 @@
       <div><dd><span class="conta" data-ate="20">20</span></dd><dt>marcas atendidas</dt></div>
       <div><dd><span class="conta" data-ate="6000" data-milhar>6.000</span></dd><dt>pessoas no nosso maior evento</dt></div>
     </dl>
+  </section>
+
+  <!-- 2b. 2026 em números (eventos em data/parceiros-2026.json) -->
+  <section class="bloco ano" id="ano-2026" aria-labelledby="t-2026" hidden>
+    <div class="cabeca">
+      <p class="rotulo">Eventos entregues</p>
+      <h2 id="t-2026">2026 em números</h2>
+    </div>
+    <dl class="ano-totais">
+      <div><dd id="t26-eventos">0</dd><dt>eventos</dt></div>
+      <div><dd id="t26-publico">0</dd><dt>pessoas</dt></div>
+      <div><dd id="t26-maior">0</dd><dt>maior público</dt></div>
+    </dl>
+    <ol class="ano-lista" id="lista-2026"></ol>
   </section>
 
   <!-- 3. Quem somos / DNA -->
@@ -231,6 +245,38 @@
       }, { rootMargin: '0px 0px -10% 0px' });
       [].forEach.call(document.querySelectorAll('.numeros-faixa, .bloco'), function (b) { b.classList.add('vai-surgir'); obs.observe(b); });
     }
+
+    fetch('/data/parceiros-2026.json', { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : { eventos: [] }; })
+      .then(function (d) {
+        var evs = d.eventos || [];
+        if (!evs.length) return;
+        var fmt = function (n) { return n.toLocaleString('pt-BR'); };
+        var soma = evs.reduce(function (a, e) { return a + (Number(e.publico) || 0); }, 0);
+        var maior = evs.reduce(function (a, e) { return Math.max(a, Number(e.publico) || 0); }, 0);
+        document.getElementById('t26-eventos').textContent = evs.length;
+        document.getElementById('t26-publico').textContent = fmt(soma);
+        document.getElementById('t26-maior').textContent = fmt(maior);
+        var lista = document.getElementById('lista-2026');
+        var MES = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+        evs.forEach(function (e) {
+          var li = document.createElement('li');
+          var p = String(e.data || '').split('/');
+          var quando = p.length === 2 ? p[0] + ' ' + MES[Number(p[1]) - 1] : '2026';
+          li.innerHTML = '<span class="ano-data"></span><div class="ano-info"><strong></strong><span class="ano-local"></span></div><span class="ano-publico"></span>';
+          li.querySelector('.ano-data').textContent = quando;
+          li.querySelector('strong').textContent = e.nome;
+          li.querySelector('.ano-local').textContent = [e.tipo, e.local, e.artistas].filter(Boolean).join(' · ');
+          li.querySelector('.ano-publico').textContent = e.publico ? fmt(Number(e.publico)) : '';
+          var barra = document.createElement('span');
+          barra.className = 'ano-barra';
+          barra.style.setProperty('--p', maior ? (Number(e.publico) || 0) / maior : 0);
+          li.appendChild(barra);
+          lista.appendChild(li);
+        });
+        document.getElementById('ano-2026').hidden = false;
+      })
+      .catch(function () {});
 
     fetch('/data/parceiros-2027.json', { cache: 'no-store' })
       .then(function (r) { return r.ok ? r.json() : { meses: [] }; })

@@ -242,3 +242,26 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   .pilares li, .case-p, .andamento li, .entregas article, .calendario-2027 .mes, .linha-tempo li { break-inside: avoid; }
 }
 .baixar-pdf { display: inline-flex; align-items: center; gap: 8px; }
+
+/* 2026 em números */
+.ano-totais { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.ano-totais > div { display: flex; flex-direction: column-reverse; gap: 4px; padding: 16px; border-radius: var(--raio); background: var(--texto); color: var(--fundo); min-width: 0; }
+.ano-totais dd { margin: 0; font-family: var(--fonte-titulo); font-weight: 900; font-size: clamp(1.6rem, 7vw, 3rem); line-height: 1; font-variant-numeric: tabular-nums; }
+.ano-totais dt { font-family: var(--fonte-dado); font-size: .66rem; letter-spacing: .12em; text-transform: uppercase; color: #555; }
+.ano-lista { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linha); }
+.ano-lista li { position: relative; display: grid; grid-template-columns: 58px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--linha); }
+.ano-data { font-family: var(--fonte-dado); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--texto-suave); }
+.ano-info { display: grid; min-width: 0; }
+.ano-info strong { font-family: var(--fonte-titulo); font-weight: 800; font-size: 1.1rem; }
+.ano-local { font-size: .82rem; color: var(--texto-suave); }
+.ano-publico { font-family: var(--fonte-titulo); font-weight: 900; font-size: 1.3rem; font-variant-numeric: tabular-nums; }
+.ano-publico:not(:empty)::after { content: " pessoas"; font-family: var(--fonte-dado); font-weight: 500; font-size: .62rem; letter-spacing: .1em; text-transform: uppercase; color: var(--texto-suave); }
+.ano-barra { position: absolute; left: 0; bottom: -1px; height: 2px; width: calc(var(--p) * 100%); background: var(--texto); opacity: .55; }
+@media print { .ano-lista li { break-inside: avoid; } }
+.ano-totais dd { font-size: clamp(1.35rem, 6.2vw, 3rem); }
+.ano-totais > div { padding: 14px 12px; }
+@media (max-width: 520px) {
+  .ano-publico { display: grid; justify-items: end; line-height: 1; }
+  .ano-publico:not(:empty)::after { display: block; margin-top: 3px; }
+  .ano-lista li { grid-template-columns: 50px minmax(0, 1fr) auto; }
+}
