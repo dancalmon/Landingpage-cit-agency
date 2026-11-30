@@ -147,3 +147,17 @@ main, .topo, .rodape { position: relative; z-index: 1; }
 .andamento li { align-items: start; }
 .andamento img { height: auto; }
 .rodape .conteudo { max-width: calc(var(--largura) + 32px); margin: 0 auto; padding-inline: max(16px, env(safe-area-inset-left, 0px)); }
+/* Calendário 2027 por mês */
+.calendario-2027 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 760px) { .calendario-2027 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.calendario-2027 .mes { align-content: start; gap: 10px; background: rgba(16,16,16,.7); }
+.calendario-2027 .mes.livre { border-style: dashed; background: transparent; }
+.mes-nome { font-family: var(--fonte-dado); font-size: .75rem !important; font-weight: 500 !important; letter-spacing: .16em; text-transform: uppercase; color: var(--texto-suave); }
+.mes-eventos { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.mes-eventos li { display: grid; gap: 1px; }
+.mes-eventos .dia { font-family: var(--fonte-titulo); font-weight: 900; font-size: 1.4rem; line-height: 1; }
+.mes-eventos strong { font-family: var(--fonte-titulo); font-weight: 800; font-size: 1.05rem; line-height: 1.2; }
+.mes-eventos .local { font-size: .82rem; color: var(--texto-suave); }
+.mes-eventos .aberto { font-size: .85rem; color: var(--texto-suave); }
+.mes-eventos li { padding: 0; border: 0; border-radius: 0; background: none; }
+.mes-eventos li + li { padding-top: 10px; border-top: 1px solid var(--linha); }

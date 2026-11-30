@@ -231,15 +231,23 @@
     }
 
     fetch('/data/parceiros-2027.json', { cache: 'no-store' })
-      .then(function (r) { return r.ok ? r.json() : { eventos: [] }; })
+      .then(function (r) { return r.ok ? r.json() : { meses: [] }; })
       .then(function (d) {
         var lista = document.getElementById('lista-2027');
-        (d.eventos || []).forEach(function (ev) {
-          var li = document.createElement('li');
-          var q = document.createElement('span'); q.className = 'quando'; q.textContent = ev.quando || 'A confirmar';
-          var h = document.createElement('h3'); h.textContent = ev.nome;
-          li.appendChild(q); li.appendChild(h);
-          if (ev.detalhe) { var p = document.createElement('p'); p.textContent = ev.detalhe; li.appendChild(p); }
+        function el(t, c, x) { var n = document.createElement(t); if (c) n.className = c; if (x != null) n.textContent = x; return n; }
+        (d.meses || []).forEach(function (m) {
+          var li = el('li', m.eventos.length ? 'mes' : 'mes livre');
+          li.appendChild(el('h3', 'mes-nome', m.mes));
+          var ul = el('ul', 'mes-eventos');
+          if (!m.eventos.length) ul.appendChild(el('li', 'aberto', 'Datas abertas para novos projetos'));
+          m.eventos.forEach(function (ev) {
+            var e = el('li');
+            if (ev.dia) e.appendChild(el('span', 'dia', ev.dia));
+            e.appendChild(el('strong', null, ev.nome));
+            if (ev.local) e.appendChild(el('span', 'local', ev.local));
+            ul.appendChild(e);
+          });
+          li.appendChild(ul);
           lista.appendChild(li);
         });
         if (lista.children.length) document.getElementById('calendario').hidden = false;

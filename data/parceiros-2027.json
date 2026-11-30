@@ -1,7 +1,120 @@
 {
   "_como_editar": [
     "Calendário 2027 da página de parceiros (citagency.com.br/parceiros).",
-    "Cada evento: nome, quando (ex.: Janeiro, 16 jan, 1º semestre) e detalhe (cidade, formato). A seção só aparece quando houver pelo menos um evento."
+    "Um bloco por mês. Cada evento: dia (pode ficar vazio), nome e local (pode ficar vazio). Mês sem eventos aparece como 'Datas abertas'."
   ],
-  "eventos": []
+  "meses": [
+    {
+      "mes": "Janeiro",
+      "eventos": [
+        {
+          "dia": "03",
+          "nome": "João Gomes",
+          "local": "Itaúnas"
+        },
+        {
+          "dia": "16",
+          "nome": "Era Uma Vez",
+          "local": "Guarapari"
+        }
+      ]
+    },
+    {
+      "mes": "Fevereiro",
+      "eventos": [
+        {
+          "dia": "27",
+          "nome": "Festival Bacco",
+          "local": "Navista"
+        }
+      ]
+    },
+    {
+      "mes": "Março",
+      "eventos": [
+        {
+          "dia": "",
+          "nome": "Zé Vaqueiro / Nattan",
+          "local": ""
+        }
+      ]
+    },
+    {
+      "mes": "Abril",
+      "eventos": [
+        {
+          "dia": "04",
+          "nome": "Sundayz",
+          "local": ""
+        }
+      ]
+    },
+    {
+      "mes": "Maio",
+      "eventos": [
+        {
+          "dia": "08",
+          "nome": "PDX",
+          "local": "Navista"
+        },
+        {
+          "dia": "",
+          "nome": "Khanda Roots",
+          "local": "Simonésia"
+        }
+      ]
+    },
+    {
+      "mes": "Junho",
+      "eventos": [
+        {
+          "dia": "",
+          "nome": "+5521",
+          "local": "Navista"
+        }
+      ]
+    },
+    {
+      "mes": "Julho",
+      "eventos": [
+        {
+          "dia": "02 e 03",
+          "nome": "Weekend Pedra Azul",
+          "local": ""
+        }
+      ]
+    },
+    {
+      "mes": "Agosto",
+      "eventos": []
+    },
+    {
+      "mes": "Setembro",
+      "eventos": [
+        {
+          "dia": "",
+          "nome": "Pontal Weekend",
+          "local": ""
+        }
+      ]
+    },
+    {
+      "mes": "Outubro",
+      "eventos": [
+        {
+          "dia": "",
+          "nome": "Halloween da CIT",
+          "local": ""
+        }
+      ]
+    },
+    {
+      "mes": "Novembro",
+      "eventos": []
+    },
+    {
+      "mes": "Dezembro",
+      "eventos": []
+    }
+  ]
 }
