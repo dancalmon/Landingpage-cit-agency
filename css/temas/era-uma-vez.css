@@ -163,3 +163,17 @@ html:has(body.tema-era-uma-vez) { overflow-x: clip; }
 @media (prefers-reduced-motion: reduce) {
   .monograma, .balanca, .tema-era-uma-vez .ev-botao-principal::after, .tema-era-uma-vez .ev-bloco h2::before { animation: none; }
 }
+/* Lounges e local no tema claro */
+.tema-era-uma-vez .ev-lounge { background: var(--papel-claro); border: 1px solid var(--linha-ouro); border-top: 4px solid #F2C14E; color: var(--tinta); }
+.tema-era-uma-vez .ev-lounge.lateral { border-top-color: #E8705A; }
+.tema-era-uma-vez .ev-lounge-cod { color: var(--tinta); font-weight: 600; }
+.tema-era-uma-vez .ev-lounge.lateral .ev-lounge-cod { color: #C9553F; }
+.tema-era-uma-vez .ev-lounge-valor { color: var(--tinta); font-weight: 600; }
+.tema-era-uma-vez .ev-lounge-cons { color: #2E7D4F; }
+.tema-era-uma-vez .ev-lounges-sub, .tema-era-uma-vez .ev-lounges-mapa figcaption { color: var(--ouro); opacity: 1; }
+.tema-era-uma-vez .ev-lounges-incluem { font-family: var(--display); font-style: italic; font-size: 1.15rem; color: var(--tinta-suave); }
+.tema-era-uma-vez .ev-lounges-pag { background: var(--tinta); color: var(--papel); }
+.tema-era-uma-vez .ev-pag strong { color: var(--ouro-claro); }
+.tema-era-uma-vez .ev-lounges-botao { background: var(--tinta); color: var(--papel); }
+.tema-era-uma-vez .ev-local-foto img { box-shadow: 0 20px 44px rgba(34, 48, 74, .16); }
+.tema-era-uma-vez .ev-local-foto figcaption { font-family: var(--display); font-style: italic; font-size: 1.15rem; color: var(--tinta-suave); }

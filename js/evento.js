@@ -210,6 +210,51 @@
         ab.parentNode.insertBefore(trilha, ab.nextSibling);
       }
     }
+    // Foto do local e seção de lounges (opcionais), antes das Informações
+    var antesInfos = document.getElementById('ev-infos') ? document.getElementById('ev-infos').closest('section') : null;
+    if (d.lounges && antesInfos) {
+      var L = d.lounges;
+      var sec = el('section', 'ev-largura ev-bloco ev-lounges');
+      sec.id = 'lounges';
+      sec.appendChild(el('h2', null, L.titulo || 'Lounges'));
+      if (L.subtitulo) sec.appendChild(el('p', 'ev-lounges-sub', L.subtitulo));
+      if (L.mapa) {
+        var fig = el('figure', 'ev-lounges-mapa');
+        var im = el('img'); im.src = L.mapa; im.alt = 'Mapa dos lounges'; im.loading = 'lazy';
+        fig.appendChild(im);
+        if (L.legenda) fig.appendChild(el('figcaption', null, L.legenda.join('   ·   ')));
+        sec.appendChild(fig);
+      }
+      var ops = el('ul', 'ev-lounges-opcoes');
+      (L.opcoes || []).forEach(function (o) {
+        var li = el('li', 'ev-lounge ' + (o.tipo || ''));
+        li.appendChild(el('strong', 'ev-lounge-cod', o.codigo));
+        li.appendChild(el('span', 'ev-lounge-onde', o.onde));
+        li.appendChild(el('span', 'ev-lounge-valor', o.valor));
+        li.appendChild(el('span', 'ev-lounge-cons', o.consumacao));
+        ops.appendChild(li);
+      });
+      sec.appendChild(ops);
+      if (L.incluem) sec.appendChild(el('p', 'ev-lounges-incluem', 'Todos incluem: ' + L.incluem.join(' · ')));
+      if (L.pagamento) {
+        var pg = el('div', 'ev-lounges-pag');
+        pg.appendChild(el('span', 'ev-lounges-pag-t', 'Condições de pagamento'));
+        L.pagamento.forEach(function (p) { var b = el('span', 'ev-pag'); b.appendChild(el('strong', null, p.pct)); b.appendChild(el('span', null, p.quando)); pg.appendChild(b); });
+        sec.appendChild(pg);
+      }
+      if (L.acao) sec.appendChild(ligar(el('a', 'ev-botao ev-lounges-botao', L.acao.texto), L.acao));
+      antesInfos.parentNode.insertBefore(sec, antesInfos);
+    }
+    if (d.local_foto && antesInfos) {
+      var lf = el('section', 'ev-largura ev-bloco ev-local');
+      lf.appendChild(el('h2', null, d.local_foto.titulo || 'O local'));
+      var fi = el('figure', 'ev-local-foto');
+      var ii = el('img'); ii.src = d.local_foto.imagem; ii.alt = d.local_foto.texto || 'Foto do local'; ii.loading = 'lazy';
+      fi.appendChild(ii);
+      if (d.local_foto.texto) fi.appendChild(el('figcaption', null, d.local_foto.texto));
+      lf.appendChild(fi);
+      antesInfos.parentNode.insertBefore(lf, antesInfos);
+    }
     if (d.frase_final) {
       var frase = el('section', 'ev-largura ev-frase');
       d.frase_final.forEach(function (l) { frase.appendChild(el('p', null, l)); });

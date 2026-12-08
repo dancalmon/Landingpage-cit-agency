@@ -38,7 +38,9 @@
     "botoes -> aniversario: itens são os benefícios do evento; formulario 'aniversario' mostra o cadastro com cupom BDAY+PRIMEIRONOME (vai para a planilha de aniversários)",
     "tema_script -> true carrega também as interações do tema (js/temas/<tema>.js)",
     "coproducao -> (opcional) lista de coprodutores {nome, logo}: logo pequeno ao lado da CIT no topo e nome no rodapé",
-    "musica -> (opcional) link de uma música do Spotify; aparece um player logo depois da abertura"
+    "musica -> (opcional) link de uma música do Spotify; aparece um player logo depois da abertura",
+    "lounges -> (opcional) seção com mapa, opções (codigo, onde, valor, consumacao, tipo palco/lateral), o que incluem, condições de pagamento e botão de reserva",
+    "local_foto -> (opcional) foto do local com título e texto, mostrada antes das Informações"
   ],
   "nome": "Era Uma Vez",
   "logo": "img/logo-vertical.png",
@@ -103,24 +105,14 @@
     },
     {
       "id": "camarotes",
-      "ativo": false,
+      "ativo": true,
       "icone": "taca",
-      "titulo": "Lounges e camarotes",
-      "subtitulo": "Reserve com o concierge",
-      "janela": {
-        "imagem": "",
-        "titulo": "Lounges e camarotes",
-        "texto": "",
-        "itens": [
-          "[opções]"
-        ],
-        "acoes": [
-          {
-            "texto": "Reservar no WhatsApp",
-            "tipo": "whatsapp",
-            "mensagem": "Oi! Quero reservar um lounge/camarote no Era Uma Vez (16/01)."
-          }
-        ]
+      "titulo": "Lounges",
+      "subtitulo": "Apenas 8 lounges · veja o mapa e os valores",
+      "janela": null,
+      "acao_direta": {
+        "tipo": "link",
+        "link": "#lounges"
       }
     },
     {
@@ -212,5 +204,73 @@
     }
   ],
   "musica": "https://open.spotify.com/track/3HGwI9qwq5XqBDeZBV3zti",
-  "fundo_claro": true
+  "fundo_claro": true,
+  "lounges": {
+    "titulo": "Lounges",
+    "subtitulo": "Apenas 8 lounges · escolha o seu lugar",
+    "mapa": "img/lounges-mapa.jpg",
+    "legenda": [
+      "S · Lounges do palco",
+      "L · Lounges laterais"
+    ],
+    "opcoes": [
+      {
+        "codigo": "S2 · S3",
+        "onde": "Palco · centro",
+        "valor": "R$ 12.000",
+        "consumacao": "R$ 8.000 em consumação",
+        "tipo": "palco"
+      },
+      {
+        "codigo": "S1 · S4",
+        "onde": "Palco · pontas",
+        "valor": "R$ 10.000",
+        "consumacao": "R$ 6.000 em consumação",
+        "tipo": "palco"
+      },
+      {
+        "codigo": "L3 · L4",
+        "onde": "Lateral · perto do palco",
+        "valor": "R$ 8.000",
+        "consumacao": "R$ 5.000 em consumação",
+        "tipo": "lateral"
+      },
+      {
+        "codigo": "L1 · L2",
+        "onde": "Lateral",
+        "valor": "R$ 7.000",
+        "consumacao": "R$ 4.000 em consumação",
+        "tipo": "lateral"
+      }
+    ],
+    "incluem": [
+      "15 ingressos",
+      "2 vagas de estacionamento",
+      "1 garçom"
+    ],
+    "pagamento": [
+      {
+        "pct": "20%",
+        "quando": "na reserva"
+      },
+      {
+        "pct": "50%",
+        "quando": "até 05/01"
+      },
+      {
+        "pct": "30%",
+        "quando": "até 15/01"
+      }
+    ],
+    "acao": {
+      "texto": "Reservar meu lounge",
+      "tipo": "whatsapp",
+      "mensagem": "Oi! Quero reservar um lounge no Era Uma Vez (16/01). Qual está disponível?"
+    }
+  },
+  "local_foto": {
+    "imagem": "img/local.jpg",
+    "titulo": "O cenário",
+    "texto": "Um castelo de pedra no alto do morro, jardins e o mar de Guarapari no horizonte. O endereço exato é revelado em breve."
+  }
 }
