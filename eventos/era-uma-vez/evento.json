@@ -117,7 +117,7 @@
     },
     {
       "id": "embaixadoras",
-      "ativo": true,
+      "ativo": false,
       "icone": "estrela",
       "titulo": "Faça parte do time",
       "subtitulo": "Seja embaixador ou comissário",
