@@ -70,10 +70,10 @@
     "fonte_texto": "Lora"
   },
   "botao_principal": {
-    "texto": "Quero meu ingresso",
-    "tipo": "whatsapp",
-    "mensagem": "Oi! Quero saber dos ingressos do Era Uma Vez (16/01, Guarapari).",
-    "texto_curto": "Comprar ingresso"
+    "texto": "Comprar ingresso",
+    "texto_curto": "Comprar ingresso",
+    "tipo": "link",
+    "link": "https://www.sympla.com.br/evento/era-uma-vez/3635888"
   },
   "botoes": [
     {
@@ -192,7 +192,7 @@
     },
     {
       "pergunta": "Como compro meu ingresso?",
-      "resposta": "Pelo WhatsApp do concierge da CIT, no botão 'Quero meu ingresso' desta página."
+      "resposta": "Na Sympla, pelo botão 'Comprar ingresso' desta página."
     }
   ],
   "tema": "era-uma-vez",
