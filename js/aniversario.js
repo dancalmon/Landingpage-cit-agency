@@ -117,9 +117,15 @@ window.CITAniversario = (function () {
       fetch(raiz + 'data/formulario.json', { cache: 'no-store' })
         .then(function (r) { return r.json(); })
         .then(function (cfg) {
-          if (!cfg.endereco_aniversario) throw new Error('sem-endereco');
+          // Sem planilha própria de aniversários, usa a planilha de listas (uma aba por evento)
+          var destino = cfg.endereco_aniversario;
+          if (!destino && cfg.endereco_listas) {
+            destino = cfg.endereco_listas;
+            corpo.append('lista', 'Aniversários ' + (opcoes.evento || 'CIT'));
+          }
+          if (!destino) throw new Error('sem-endereco');
           // A planilha do Google não devolve resposta legível para o site; se o envio sair, consideramos recebido
-          return fetch(cfg.endereco_aniversario, { method: 'POST', mode: 'no-cors', body: corpo });
+          return fetch(destino, { method: 'POST', mode: 'no-cors', body: corpo });
         })
         .then(function () {
           form.innerHTML = '';
