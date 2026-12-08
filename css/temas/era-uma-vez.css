@@ -1,219 +1,165 @@
-/* Tema Era Uma Vez: do dia para a noite.
-   A página começa no céu azul do pôster e, ao rolar, anoitece até o jardim com luzinhas.
-   O fundo é só cor: nenhuma foto fica por trás do conteúdo. */
+/* Tema Era Uma Vez: jardim ilustrado sobre papel claro (mesma cara da pré-venda).
+   Monograma EUV entre flores, cantos e ornamentos dourados, letra serifada. */
 .tema-era-uma-vez {
-  --jardim-noite: #0C1610;
-  --jardim-musgo: #16271B;
-  --jardim-ouro: #E2BE6A;
-  --jardim-ouro-escuro: #9C7330;
-  --jardim-ceu: #3B86C4;
-  --jardim-rosa: #F4A6B8;
-  --jardim-creme: #FBF1DC;
-  --ev-fundo: var(--jardim-noite);
-  --ev-texto: var(--jardim-creme);
-  --ev-destaque: var(--jardim-ouro);
-  --ev-botao: var(--jardim-ouro);
-  --ev-botao-texto: #20170A;
-  --ev-cartao: rgba(10, 40, 70, 0.55);
-  background: linear-gradient(180deg, #0089CB 0, #2E95D3 18%, #3C82BC 32%, #2A4F7C 46%, #1A2E3A 58%, #0F1E17 70%, var(--jardim-noite) 100%);
+  --papel: #FBF6EA;
+  --papel-claro: #FFFDF7;
+  --tinta: #22304A;
+  --tinta-suave: #5A6478;
+  --ceu: #1B6FB8;
+  --ouro: #B8892E;
+  --ouro-claro: #E8C877;
+  --linha-ouro: #E4D7B8;
+  --ev-fundo: var(--papel);
+  --ev-texto: var(--tinta);
+  --ev-destaque: var(--ouro);
+  --ev-botao: var(--tinta);
+  --ev-botao-texto: var(--papel);
+  --ev-cartao: var(--papel-claro);
+  --ev-fonte-titulo: "Cinzel", Georgia, serif;
+  --ev-fonte-texto: "Lora", Georgia, serif;
+  --display: "Cormorant Garamond", Georgia, serif;
+  color-scheme: light;
+  color: var(--tinta);
+  background:
+    radial-gradient(120% 50% at 50% -10%, rgba(27, 111, 184, .14), transparent 60%),
+    radial-gradient(80% 40% at 100% 70%, rgba(240, 113, 90, .08), transparent 70%),
+    var(--papel);
   overflow-x: clip;
 }
-
-/* Céu de dia: nuvens passando no topo da página */
-.ceu { position: absolute; top: 0; left: 0; right: 0; height: 130vh; z-index: 0; overflow: hidden; pointer-events: none; }
-.nuvem {
-  position: absolute;
-  width: var(--w, 260px);
-  height: calc(var(--w, 260px) * 0.32);
-  border-radius: 999px;
-  background: #fff;
-  opacity: 0.85;
-  filter: blur(14px);
-  animation: nuvem-passa var(--v, 60s) linear infinite;
-  animation-delay: var(--d, 0s);
+html:has(body.tema-era-uma-vez) { overflow-x: clip; }
+.tema-era-uma-vez::after {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: .35; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .48 0 0 0 0 .35 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
 }
-.nuvem::before, .nuvem::after { content: ""; position: absolute; border-radius: 50%; background: inherit; }
-.nuvem::before { width: 45%; height: 140%; left: 18%; top: -55%; }
-.nuvem::after { width: 35%; height: 115%; left: 50%; top: -35%; }
-.n1 { --w: 280px; top: 6%; --v: 70s; --d: -20s; }
-.n2 { --w: 200px; top: 24%; --v: 55s; --d: -40s; opacity: 0.7; }
-.n3 { --w: 340px; top: 52%; --v: 85s; --d: -5s; opacity: 0.6; }
-.n4 { --w: 180px; top: 70%; --v: 65s; --d: -55s; opacity: 0.5; }
-@keyframes nuvem-passa { from { transform: translateX(-120%); left: 0; } to { transform: translateX(0); left: 110%; } }
-.sol-dia {
-  position: absolute; top: -140px; right: -120px; width: 380px; height: 380px; border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 236, 170, 0.9), rgba(255, 220, 120, 0.25) 45%, transparent 70%);
-}
-.jardim-canvas { position: fixed; inset: 0; z-index: 3; pointer-events: none; }
-.tema-era-uma-vez main, .tema-era-uma-vez .ev-topo, .tema-era-uma-vez .ev-rodape, .tema-era-uma-vez .ev-faixa { position: relative; z-index: 2; }
-
-/* A noite: varal de luzinhas e a foto do jardim como quadro */
-.noite { position: relative; padding: 110px max(16px, env(safe-area-inset-right, 0px)) 30px max(16px, env(safe-area-inset-left, 0px)); display: grid; justify-items: center; }
-.noite .varal { position: absolute; top: 0; left: 0; right: 0; height: 110px; }
-.noite-quadro { margin: 0; width: min(100%, 520px); display: grid; gap: 14px; justify-items: center; }
-.noite-quadro img { width: 100%; height: auto; border-radius: 14px; box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6), 0 0 80px rgba(255, 210, 120, 0.15); }
-.noite-quadro figcaption { font-family: var(--ev-fonte-titulo); letter-spacing: 0.18em; text-transform: uppercase; font-size: 0.82rem; color: var(--jardim-ouro); text-align: center; }
-
-/* Varal de luzinhas no topo */
-.varal { z-index: 4; pointer-events: none; }
-.varal { animation: varal-balanca 7s ease-in-out infinite alternate; transform-origin: 50% 0; }
-.varal svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.varal .fio { fill: none; stroke: #3A3122; stroke-width: 1.2; vector-effect: non-scaling-stroke; }
-.varal .lampada {
-  position: absolute;
-  width: 9px;
-  height: 12px;
-  margin: 2px 0 0 -4.5px;
-  border-radius: 45% 45% 50% 50%;
-  background: radial-gradient(circle at 50% 40%, #FFFBE6, #FFD979 60%, #E8A93A);
-  box-shadow: 0 0 10px 3px rgba(255, 214, 120, 0.75), 0 0 34px 10px rgba(255, 200, 90, 0.28);
-  animation: lampada-pisca 2.6s ease-in-out infinite;
-  animation-delay: var(--atraso);
-}
-.varal .lampada::before { content: ""; position: absolute; left: 2px; right: 2px; top: -4px; height: 5px; border-radius: 2px; background: #2B2418; }
-@keyframes varal-balanca { from { transform: rotate(-0.6deg); } to { transform: rotate(0.6deg); } }
-@keyframes lampada-pisca { 0%, 100% { opacity: 1; } 45% { opacity: 0.55; } 50% { opacity: 0.95; } }
-@media (max-width: 600px) { .noite { padding-top: 90px; } .noite .varal { height: 90px; } }
+.tema-era-uma-vez main, .tema-era-uma-vez .ev-topo, .tema-era-uma-vez .ev-rodape { position: relative; z-index: 1; }
+.tema-era-uma-vez .ev-faixa { display: none; }
+.petalas { position: fixed; inset: 0; z-index: 3; pointer-events: none; }
 
 /* Topo */
-.tema-era-uma-vez .ev-faixa { opacity: 0.85; }
-.tema-era-uma-vez .ev-topo { padding-top: 14px; }
-.tema-era-uma-vez .ev-contagem { background: var(--jardim-ouro); color: #20170A; }
+.tema-era-uma-vez .ev-topo { padding-top: 16px; }
+.tema-era-uma-vez .ev-voltar img, .tema-era-uma-vez .ev-coproducao img { filter: brightness(0); opacity: .8; }
+.tema-era-uma-vez .ev-coproducao-x { color: var(--tinta-suave); }
+.tema-era-uma-vez .ev-contagem { background: var(--papel-claro); color: var(--ouro); border: 1px solid var(--ouro-claro); }
 
-/* Abertura sem a moldura antiga: o próprio quadro dourado é a moldura */
-.tema-era-uma-vez .ev-abertura.tem-borda::before, .tema-era-uma-vez .ev-canto { display: none; }
-.tema-era-uma-vez .ev-abertura.tem-borda { padding-block: 10px 20px; margin-block: 0; }
+/* Abertura: sem pôster e sem a moldura antiga; monograma no lugar */
+.tema-era-uma-vez .ev-arte, .tema-era-uma-vez .ev-canto { display: none; }
+.tema-era-uma-vez .ev-abertura.tem-borda::before { display: none; }
+.tema-era-uma-vez .ev-abertura, .tema-era-uma-vez .ev-abertura.tem-borda { padding-block: 6px 18px; margin-block: 0; gap: 16px; overflow: visible; }
+.tema-era-uma-vez .ev-card { display: grid; grid-template-columns: 1fr; gap: 18px; justify-items: center; text-align: center; }
+.jardim-cena { position: relative; width: min(58%, 250px); aspect-ratio: 726 / 1300; margin-top: 4px; }
+.jardim-cena .monograma { position: absolute; inset: 0; width: 100%; height: auto; animation: surge 1.4s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes surge { from { opacity: .001; transform: translateY(16px) scale(.97); filter: blur(6px); } }
+.planta { position: absolute; height: auto; pointer-events: none; transform-origin: 50% 100%; }
+.balanca { animation: balanca var(--v, 7s) ease-in-out infinite alternate; animation-delay: var(--d, 0s); }
+@keyframes balanca { from { rotate: calc(var(--g, 3deg) * -1); } to { rotate: var(--g, 3deg); } }
+.p-trepa-e { left: -46%; bottom: -2%; width: 40%; --g: 2.5deg; --v: 8s; translate: 0 calc(var(--rolar, 0) * -30px); }
+.p-trepa-d { right: -46%; bottom: 0; width: 41%; --g: 3deg; --v: 9s; --d: -2s; transform: scaleX(-1); translate: 0 calc(var(--rolar, 0) * -45px); }
+.p-hibisco { right: -34%; bottom: -4%; width: 42%; --g: 4deg; --v: 6s; translate: 0 calc(var(--rolar, 0) * -70px); }
+.p-amarela { left: -36%; bottom: -6%; width: 40%; --g: 3.5deg; --v: 7s; --d: -3s; translate: 0 calc(var(--rolar, 0) * -60px); }
+.p-margarida { left: -40%; top: 2%; width: 34%; --g: 5deg; --v: 6.5s; transform-origin: 70% 100%; translate: 0 calc(var(--rolar, 0) * 40px); }
+.p-espiral { right: -30%; top: 0; width: 24%; --g: 4deg; --v: 7.5s; --d: -1s; translate: 0 calc(var(--rolar, 0) * 30px); }
 
-/* Quadro em 3D com reflexo de vidro */
-.tema-era-uma-vez .ev-card { perspective: 900px; }
-.tema-era-uma-vez .ev-arte {
-  padding: 0;
-  background: none;
-  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.55), 0 0 60px rgba(226, 190, 106, 0.18);
-  border-radius: 10px;
-  overflow: visible;
-  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) rotate(-2deg);
-  transition: transform .35s cubic-bezier(.2,.7,.2,1);
-  transform-style: preserve-3d;
-  animation: quadro-flutua 6s ease-in-out infinite;
+.tema-era-uma-vez .ev-abertura-texto { justify-items: center; text-align: center; gap: 8px; }
+.tema-era-uma-vez .ev-quando {
+  justify-self: center; background: none; border-radius: 0; padding: 0;
+  display: flex; align-items: center; gap: 12px; color: var(--ouro);
+  font-family: var(--ev-fonte-titulo); font-size: .78rem; letter-spacing: .22em;
 }
-.tema-era-uma-vez .ev-arte img { border-radius: 10px; }
-@keyframes quadro-flutua { 50% { translate: 0 -6px; } }
-.tema-era-uma-vez .reflexo {
-  position: absolute; inset: 0; border-radius: 10px; pointer-events: none;
-  background: radial-gradient(circle at var(--gx, 30%) var(--gy, 20%), rgba(255, 255, 255, 0.35), transparent 45%);
-  mix-blend-mode: soft-light;
-}
-.tema-era-uma-vez .ev-arte .ev-selo { right: -14%; bottom: -10%; width: 44%; filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.6)); }
+.tema-era-uma-vez .ev-quando::before, .tema-era-uma-vez .ev-quando::after { content: ""; width: 30px; height: 1px; background: var(--ouro-claro); }
+.tema-era-uma-vez .ev-onde { font-family: var(--display); font-style: italic; font-weight: 600; font-size: 1.6rem; line-height: 1.1; }
+.tema-era-uma-vez .ev-chamada { font-family: var(--ev-fonte-titulo); font-size: .78rem; letter-spacing: .2em; text-transform: uppercase; color: var(--ceu); background: none; -webkit-background-clip: border-box; background-clip: border-box; animation: none; }
 
-/* Textos da abertura */
-.tema-era-uma-vez .ev-quando { background: rgba(8, 40, 72, 0.55); border: 1px solid rgba(226, 190, 106, 0.6); color: #FFE7A8; }
-.tema-era-uma-vez .ev-onde { color: var(--jardim-creme); }
-.tema-era-uma-vez .ev-chamada {
-  font-family: var(--ev-fonte-titulo);
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  font-size: 0.8rem;
-  background: linear-gradient(90deg, var(--jardim-ouro), #FFF3C9, var(--jardim-ouro));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  background-size: 200% 100%;
-  animation: ouro-corre 5s linear infinite;
-}
-@keyframes ouro-corre { to { background-position: -200% 0; } }
-
-/* Botão dourado, com brilho passando */
+/* Botão principal escuro com brilho dourado */
 .tema-era-uma-vez .ev-botao-principal {
-  position: relative;
-  overflow: hidden;
-  background: linear-gradient(135deg, #F6DB94, var(--jardim-ouro) 45%, var(--jardim-ouro-escuro));
-  box-shadow: 0 10px 30px rgba(226, 190, 106, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.6);
-  font-weight: 600;
-  letter-spacing: 0.06em;
+  position: relative; overflow: hidden; width: min(100%, 420px); justify-self: center;
+  background: var(--tinta); color: var(--papel); font-family: var(--ev-fonte-titulo); font-weight: 600; letter-spacing: .1em; text-transform: uppercase; font-size: .95rem;
+  box-shadow: 0 12px 26px rgba(34, 48, 74, .25);
 }
-.tema-era-uma-vez .ev-botao-principal::after {
-  content: "";
-  position: absolute; inset: 0;
-  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.75) 50%, transparent 65%);
-  transform: translateX(-130%);
-  animation: brilho-passa 3.2s ease-in-out infinite;
-}
-@keyframes brilho-passa { 60%, 100% { transform: translateX(130%); } }
+.tema-era-uma-vez .ev-botao-principal:hover { background: var(--ceu); }
+.tema-era-uma-vez .ev-botao-principal::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgba(232, 200, 119, .55) 50%, transparent 65%); transform: translateX(-130%); animation: brilho 3.6s ease-in-out infinite; }
+@keyframes brilho { 60%, 100% { transform: translateX(130%); } }
 
-/* O que toca: estilos em plaquinhas douradas */
-.tema-era-uma-vez .ev-toca-titulo { color: var(--jardim-ouro); }
-.tema-era-uma-vez .ev-toca-lista li {
-  background: rgba(8, 40, 72, 0.5);
-  border: 1px solid rgba(226, 190, 106, 0.55);
-  color: var(--jardim-creme);
-  transition: transform .2s, background-color .2s, color .2s;
-}
-.tema-era-uma-vez .ev-toca-lista li:hover { transform: translateY(-2px) rotate(-1.5deg); background: var(--jardim-ouro); color: #20170A; }
+/* O que toca */
+.tema-era-uma-vez .ev-toca { justify-items: center; text-align: center; }
+.tema-era-uma-vez .ev-toca-titulo { color: var(--ouro); justify-content: center; font-family: var(--ev-fonte-titulo); font-size: .78rem; letter-spacing: .2em; }
+.tema-era-uma-vez .ev-toca-titulo::before { display: none; }
+.tema-era-uma-vez .ev-toca-lista { justify-content: center; }
+.tema-era-uma-vez .ev-toca-lista li { background: var(--papel-claro); border: 1px solid var(--linha-ouro); color: var(--tinta); font-family: var(--display); font-style: italic; font-weight: 600; font-size: 1.1rem; }
 
-/* Contagem regressiva */
-.relogio { display: grid; gap: 12px; justify-items: center; padding-block: 22px 10px; text-align: center; }
-.relogio-titulo { margin: 0; font-family: var(--ev-fonte-titulo); letter-spacing: 0.22em; text-transform: uppercase; font-size: 0.8rem; color: var(--jardim-ouro); }
-.relogio-numeros { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; width: 100%; max-width: 480px; }
-.relogio-casa {
-  display: grid;
-  gap: 2px;
-  padding: 12px 4px 10px;
-  border-radius: 12px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(8, 40, 72, 0.55));
-  border: 1px solid rgba(226, 190, 106, 0.55);
-  box-shadow: inset 0 0 20px rgba(226, 190, 106, 0.08);
-}
-.relogio-n { font-family: var(--ev-fonte-titulo); font-size: clamp(1.7rem, 8vw, 2.6rem); line-height: 1; color: var(--jardim-ouro); font-variant-numeric: tabular-nums; display: inline-block; }
-.relogio-n.vira { animation: vira 0.45s cubic-bezier(.2,.7,.2,1); }
-@keyframes vira { from { transform: translateY(-40%) rotateX(70deg); opacity: 0.3; } }
-.relogio-u { font-family: var(--ev-fonte-dado); font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.8; }
+/* Música */
+.tema-era-uma-vez .ev-trilha-titulo { color: var(--ouro); }
+.tema-era-uma-vez .ev-trilha iframe { box-shadow: 0 14px 30px rgba(34, 48, 74, .16); }
 
-/* Atalhos com moldura dourada */
+/* Cantos dourados (cartões) */
+.com-cantos { position: relative; }
+.canto-ouro { position: absolute; width: 46px; height: auto; pointer-events: none; z-index: 2; }
+.canto-ouro.c1 { top: -5px; left: -5px; }
+.canto-ouro.c2 { top: -5px; right: -5px; transform: scaleX(-1); }
+.canto-ouro.c3 { bottom: -5px; left: -5px; transform: scaleY(-1); }
+.canto-ouro.c4 { bottom: -5px; right: -5px; transform: scale(-1, -1); }
+
+/* Contagem regressiva num cartão de papel */
+.relogio { padding-block: 26px 14px; }
+.relogio-cartao {
+  position: relative; max-width: 520px; margin: 0 auto; padding: 30px 18px 20px; text-align: center;
+  background: rgba(255, 253, 247, .9); border: 1px solid var(--linha-ouro); border-radius: 4px;
+  box-shadow: 0 24px 50px rgba(34, 48, 74, .1), inset 0 0 0 6px var(--papel-claro), inset 0 0 0 7px var(--linha-ouro);
+}
+.relogio-cartao .ornamento { position: absolute; top: -18px; left: 50%; translate: -50% 0; width: 120px; height: auto; }
+.relogio-titulo { margin: 0 0 12px; font-family: var(--display); font-style: italic; font-weight: 600; font-size: 1.3rem; color: var(--tinta-suave); }
+.relogio-numeros { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.relogio-casa { display: grid; gap: 2px; }
+.relogio-n { font-family: var(--ev-fonte-titulo); font-size: clamp(1.8rem, 9vw, 2.8rem); line-height: 1; color: var(--tinta); font-variant-numeric: tabular-nums; display: inline-block; }
+.relogio-n.vira { animation: vira .45s cubic-bezier(.2,.7,.2,1); }
+@keyframes vira { from { transform: translateY(-40%) rotateX(70deg); opacity: .3; } }
+.relogio-u { font-family: var(--ev-fonte-titulo); font-size: .62rem; letter-spacing: .18em; text-transform: uppercase; color: var(--ouro); }
+
+/* Atalhos em cartões de papel com fio dourado */
+.com-flor { position: relative; }
+.flor-lateral { position: absolute; height: auto; pointer-events: none; z-index: 2; }
+.flor-lateral.f-dir { right: -18px; top: -56px; width: 86px; --g: 4deg; --v: 7s; transform-origin: 50% 100%; }
+.flor-lateral.f-esq { left: auto; right: -8px; top: -46px; width: 56px; --g: 3deg; --v: 6s; --d: -2s; }
 .tema-era-uma-vez .ev-atalho {
-  position: relative;
-  background: rgba(8, 40, 72, 0.5);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(226, 190, 106, 0.6);
-  box-shadow: inset 0 0 0 4px rgba(8, 40, 72, 0.4), inset 0 0 0 5px rgba(226, 190, 106, 0.3);
-  transition: transform .25s, box-shadow .25s, border-color .25s;
+  background: var(--papel-claro); border: 1px solid var(--linha-ouro);
+  box-shadow: inset 0 0 0 4px var(--papel-claro), inset 0 0 0 5px rgba(228, 215, 184, .7), 0 10px 24px rgba(34, 48, 74, .06);
+  color: var(--tinta); transition: transform .25s, box-shadow .25s, border-color .25s;
 }
-.tema-era-uma-vez .ev-atalho:hover {
-  transform: translateY(-3px);
-  border-color: var(--jardim-ouro);
-  box-shadow: inset 0 0 0 4px rgba(12, 22, 16, 0.6), inset 0 0 0 5px rgba(226, 190, 106, 0.45), 0 12px 30px rgba(226, 190, 106, 0.2);
-}
-.tema-era-uma-vez .ev-atalho-icone { background: radial-gradient(circle at 35% 30%, #FFF0BE, var(--jardim-ouro) 55%, var(--jardim-ouro-escuro)); color: #20170A; border-radius: 50%; }
+.tema-era-uma-vez .ev-atalho:hover { transform: translateY(-3px); border-color: var(--ouro-claro); box-shadow: inset 0 0 0 4px var(--papel-claro), inset 0 0 0 5px var(--ouro-claro), 0 14px 30px rgba(184, 137, 46, .15); }
+.tema-era-uma-vez .ev-atalho-icone { background: var(--tinta); color: var(--ouro-claro); border-radius: 50%; }
+.tema-era-uma-vez .ev-atalho-texto strong { font-family: var(--ev-fonte-titulo); font-weight: 600; letter-spacing: .04em; }
+.tema-era-uma-vez .ev-atalho-texto span { color: var(--tinta-suave); opacity: 1; }
 
 /* Seções */
-.tema-era-uma-vez .ev-bloco h2 { color: var(--jardim-ouro); }
+.tema-era-uma-vez .ev-bloco h2 { color: var(--tinta); font-family: var(--display); font-style: italic; font-weight: 600; text-transform: none; font-size: clamp(2rem, 8vw, 2.8rem); }
 .tema-era-uma-vez .ev-bloco h2::before { animation: sol-gira 30s linear infinite; }
 @keyframes sol-gira { to { transform: rotate(360deg); } }
-.tema-era-uma-vez .ev-infos > div, .tema-era-uma-vez .ev-duvidas details {
-  background: rgba(16, 30, 21, 0.72);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(226, 190, 106, 0.35);
-}
-.tema-era-uma-vez .ev-duvidas summary::after { color: var(--jardim-ouro); }
+.tema-era-uma-vez .ev-infos > div, .tema-era-uma-vez .ev-duvidas details { background: var(--papel-claro); border: 1px solid var(--linha-ouro); }
+.tema-era-uma-vez .ev-infos dt { color: var(--ouro); opacity: 1; }
+.tema-era-uma-vez .ev-duvidas summary::after { color: var(--ouro); }
+.tema-era-uma-vez .ev-duvidas p { color: var(--tinta-suave); }
+.tema-era-uma-vez .ev-rodape p { color: var(--tinta-suave); }
+.tema-era-uma-vez .ev-rodape .ev-botao-contorno { color: var(--tinta); border-color: var(--tinta); }
 
-/* Surgir ao rolar (começa visível, só um pouco abaixo) */
-.vai-surgir { transform: translateY(14px) scale(0.985); transition: transform .7s cubic-bezier(.2,.7,.2,1) calc(var(--ordem, 0) * 80ms); }
+/* Surgir ao rolar */
+.vai-surgir { transform: translateY(14px) scale(.985); transition: transform .7s cubic-bezier(.2,.7,.2,1) calc(var(--ordem, 0) * 80ms); }
 .vai-surgir.surgiu { transform: none; }
 
-/* Barra fixa e janelas */
-.tema-era-uma-vez .ev-barra { background: rgba(12, 22, 16, 0.92); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-top: 1px solid rgba(226, 190, 106, 0.4); }
-.tema-era-uma-vez .ev-janela { background: #12241A; border: 1px solid rgba(226, 190, 106, 0.4); }
+/* Barra fixa e janelas claras */
+.tema-era-uma-vez .ev-barra { background: rgba(255, 253, 247, .95); color: var(--tinta); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-top: 1px solid var(--linha-ouro); }
+.tema-era-uma-vez .ev-barra-botao { background: var(--tinta); color: var(--papel); }
+.tema-era-uma-vez .ev-janela { background: var(--papel-claro); color: var(--tinta); border: 1px solid var(--linha-ouro); }
+.tema-era-uma-vez .ev-janela-fechar button { background: var(--tinta); color: var(--papel); }
+.tema-era-uma-vez .ev-janela-itens li { background: var(--papel); }
+.tema-era-uma-vez .cad-campo input { background: #fff; color: var(--tinta); border-color: var(--linha-ouro); }
+.tema-era-uma-vez .cad-opcao { background: var(--papel); }
+.tema-era-uma-vez .cad-enviar { background: var(--tinta); color: var(--papel); }
 
 @media (min-width: 860px) {
-  .tema-era-uma-vez .ev-arte .ev-selo { right: -10%; width: 34%; }
+  .tema-era-uma-vez .ev-abertura, .tema-era-uma-vez .ev-abertura.tem-borda { grid-template-columns: 1fr; grid-template-rows: auto; padding-block: 20px 30px; justify-items: center; }
+  .tema-era-uma-vez .ev-card { grid-row: auto; }
+  .jardim-cena { width: 280px; }
+  .tema-era-uma-vez .ev-abertura > .ev-botao-principal { align-self: auto; }
 }
-
 @media (prefers-reduced-motion: reduce) {
-  .nuvem, .varal, .varal .lampada, .tema-era-uma-vez .ev-arte, .tema-era-uma-vez .ev-chamada,
-  .tema-era-uma-vez .ev-botao-principal::after, .relogio-n.vira, .tema-era-uma-vez .ev-bloco h2::before { animation: none; }
-  .jardim-canvas { display: none; }
+  .monograma, .balanca, .tema-era-uma-vez .ev-botao-principal::after, .tema-era-uma-vez .ev-bloco h2::before { animation: none; }
 }
-
-html:has(body.tema-era-uma-vez) { overflow-x: clip; }

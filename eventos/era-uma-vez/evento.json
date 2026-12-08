@@ -49,32 +49,20 @@
   "local": "Secret Venue",
   "cidade": "Guarapari/ES",
   "arte": "img/poster-dia.jpg",
-  "selo": "img/selo.png",
   "simbolo": "img/sol.png",
   "icone": "img/icone.png",
-  "borda": {
-    "sup": "img/canto-sup.png",
-    "inf": "img/canto-inf.png"
-  },
   "nome_na_arte": true,
   "whatsapp": "5527999973999",
   "visual": {
     "cores": {
-      "fundo": "#0086C9",
-      "texto": "#FBF1DC",
-      "destaque": "#FDC856",
-      "botao": "#FDC856",
-      "botao_texto": "#0B3F7A",
-      "cartao": "#0146AB",
-      "faixa": [
-        "#0146AB",
-        "#094E2F",
-        "#F0D8B4",
-        "#FDC856",
-        "#EF8474",
-        "#C0202C"
-      ],
-      "moldura": "#D4A84B"
+      "fundo": "#FBF6EA",
+      "texto": "#22304A",
+      "destaque": "#B8892E",
+      "botao": "#22304A",
+      "botao_texto": "#FBF6EA",
+      "cartao": "#FFFDF7",
+      "faixa": [],
+      "moldura": "#E4D7B8"
     },
     "fonte_titulo": "Cinzel",
     "fonte_texto": "Lora"
@@ -195,12 +183,20 @@
     {
       "rotulo": "Local",
       "valor": "Secret Venue, Guarapari/ES"
+    },
+    {
+      "rotulo": "Estacionamento",
+      "valor": "No local"
     }
   ],
   "duvidas": [
     {
       "pergunta": "Onde vai ser?",
       "resposta": "Em Guarapari/ES, num local secreto que será revelado em breve."
+    },
+    {
+      "pergunta": "Tem estacionamento?",
+      "resposta": "Sim. O local possui estacionamento."
     },
     {
       "pergunta": "Como compro meu ingresso?",
@@ -215,5 +211,6 @@
       "logo": "assets/img/rupel-branco.png"
     }
   ],
-  "musica": "https://open.spotify.com/track/3HGwI9qwq5XqBDeZBV3zti"
+  "musica": "https://open.spotify.com/track/3HGwI9qwq5XqBDeZBV3zti",
+  "fundo_claro": true
 }
