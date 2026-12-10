@@ -1,8 +1,8 @@
 {
   "_como_editar": [
     "Eventos entregues em 2026, mostrados na página de parceiros na ordem desta lista.",
-    "Cada evento: data (DD/MM, pode ficar vazia), nome, tipo (opcional), local, artistas (opcional) e publico (só número).",
-    "Os totais do topo (eventos, público somado e maior público) são calculados sozinhos."
+    "Cada evento: data (DD/MM, ou 'DD e DD/MM'; pode ficar vazia), nome, tipo (opcional), local, artistas (opcional) e publico (só número; deixe 0 se ainda não tiver).",
+    "Os totais do topo (eventos, público somado e maior público) são calculados sozinhos. Eventos com publico 0 contam como evento, mas não somam público."
   ],
   "eventos": [
     {
@@ -14,11 +14,19 @@
       "publico": 1500
     },
     {
+      "data": "18/04",
+      "nome": "Brasa Label",
+      "tipo": "",
+      "local": "",
+      "artistas": "Ralk & Guido Santana",
+      "publico": 0
+    },
+    {
       "data": "16/05",
       "nome": "Signature",
       "tipo": "Label eletrônica",
       "local": "Tantra Beach Club",
-      "artistas": "Kvsh, Kiko Franco",
+      "artistas": "Kvsh, Victor Alc & Kiko Franco",
       "publico": 1300
     },
     {
@@ -30,7 +38,23 @@
       "publico": 6000
     },
     {
-      "data": "02 e 03/07",
+      "data": "13/06",
+      "nome": "Sounds of Brazil",
+      "tipo": "",
+      "local": "",
+      "artistas": "",
+      "publico": 0
+    },
+    {
+      "data": "20/06",
+      "nome": "Brasa · Edição Copa",
+      "tipo": "",
+      "local": "",
+      "artistas": "Ariel B",
+      "publico": 0
+    },
+    {
+      "data": "03 e 04/07",
       "nome": "Weekend Pedra Azul",
       "tipo": "",
       "local": "Pedra Azul",
@@ -38,12 +62,44 @@
       "publico": 3000
     },
     {
-      "data": "",
+      "data": "01/08",
+      "nome": "+5521 Label",
+      "tipo": "",
+      "local": "",
+      "artistas": "",
+      "publico": 0
+    },
+    {
+      "data": "25 e 27/09",
       "nome": "Pontal Weekend",
       "tipo": "",
       "local": "Pontal de Ubu",
       "artistas": "",
       "publico": 1800
+    },
+    {
+      "data": "31/10",
+      "nome": "Departamento",
+      "tipo": "",
+      "local": "Lagun",
+      "artistas": "",
+      "publico": 0
+    },
+    {
+      "data": "14/11",
+      "nome": "Pagode do Xandó",
+      "tipo": "",
+      "local": "Navista",
+      "artistas": "",
+      "publico": 0
+    },
+    {
+      "data": "19/12",
+      "nome": "Aura",
+      "tipo": "Label eletrônica",
+      "local": "Oásis Beach Club, Vitória",
+      "artistas": "Antdot, Meca & Unfazed",
+      "publico": 0
     }
   ]
 }
