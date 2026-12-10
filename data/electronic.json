@@ -17,18 +17,6 @@
     {
       "nome": "Signature",
       "detalhe": "7 edições"
-    },
-    {
-      "nome": "Warung Tour",
-      "detalhe": ""
-    },
-    {
-      "nome": "Deep Please",
-      "detalhe": ""
-    },
-    {
-      "nome": "ERROR",
-      "detalhe": ""
     }
   ],
   "collabs": [
@@ -42,6 +30,18 @@
     },
     {
       "nome": "Follow The Sun",
+      "detalhe": ""
+    },
+    {
+      "nome": "Warung Tour",
+      "detalhe": ""
+    },
+    {
+      "nome": "Deep Please",
+      "detalhe": ""
+    },
+    {
+      "nome": "ERROR",
       "detalhe": ""
     }
   ],
