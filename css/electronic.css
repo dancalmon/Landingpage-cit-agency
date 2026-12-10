@@ -28,10 +28,10 @@
 .ele-artistas { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 0; font-family: var(--fonte-titulo); font-weight: 800; font-size: clamp(1.05rem, 4.6vw, 1.7rem); line-height: 1.25; text-transform: uppercase; }
 .ele-artistas li:not(:last-child)::after { content: "/"; margin: 0 .45em; color: rgba(255,255,255,.3); font-weight: 400; }
 .ele-artistas li.grande { font-size: 1.35em; font-weight: 900; }
-.ele-rodape { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--linha); display: grid; gap: 14px; }
+.ele-rodape { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--linha); display: grid; gap: 14px; align-items: start; }
 .ele-grupo { display: grid; gap: 8px; }
 .ele-grupo-nome { font-family: var(--fonte-dado); font-size: .66rem; letter-spacing: .16em; text-transform: uppercase; color: var(--texto-suave); }
-.ele-labels { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.ele-labels { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px; }
 .ele-labels li { display: inline-flex; align-items: baseline; gap: 8px; padding: 7px 14px; border: 1px solid var(--linha); border-radius: 999px; }
 .ele-labels strong { font-family: var(--fonte-titulo); font-weight: 800; font-size: .9rem; }
 .ele-labels span { font-family: var(--fonte-dado); font-size: .66rem; letter-spacing: .08em; text-transform: uppercase; color: var(--texto-suave); }
