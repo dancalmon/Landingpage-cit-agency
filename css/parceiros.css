@@ -220,6 +220,10 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .mes-eventos strong { font-size: 1rem; }
 .mes-eventos .local { font-size: .8rem; }
 .mes-eventos .local::before { content: "· "; }
+.mes-eventos li { flex-wrap: wrap; }
+.mes-eventos .dia { white-space: nowrap; }
+.mes-eventos .artistas { flex-basis: 100%; font-size: .8rem; color: var(--texto-suave); }
+.mes-eventos .artistas::before { content: "com "; }
 .cal-abertos { margin: 4px 0 0; padding: 14px 16px; border: 1px dashed var(--linha); border-radius: var(--raio); color: var(--texto-suave); font-size: .92rem; }
 
 /* Cases e entregas mais enxutos */

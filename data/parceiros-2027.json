@@ -1,7 +1,7 @@
 {
   "_como_editar": [
     "Calendário 2027 da página de parceiros (citagency.com.br/parceiros).",
-    "Um bloco por mês. Cada evento: dia (pode ficar vazio), nome e local (pode ficar vazio). Mês sem eventos aparece como 'Datas abertas'."
+    "Um bloco por mês. Cada evento: dia (pode ficar vazio), nome, local (pode ficar vazio) e artistas (opcional, pode apagar a linha). Mês sem eventos aparece como 'Datas abertas'."
   ],
   "meses": [
     {
@@ -56,6 +56,12 @@
           "dia": "08",
           "nome": "PDX",
           "local": "Navista"
+        },
+        {
+          "dia": "27 a 29",
+          "nome": "Pedra Azul Country Festival",
+          "local": "",
+          "artistas": "Zezé Di Camargo e Dino Fonseca"
         },
         {
           "dia": "",
