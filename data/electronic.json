@@ -2,31 +2,69 @@
   "_como_editar": [
     "Case 'CIT Electronic Music', que aparece nos Cases de sucesso da página principal e da página de parceiros.",
     "rotulo: textinho pequeno acima do título. titulo: nome do case. texto: frase de apresentação.",
-    "labels: as festas de música eletrônica da CIT. 'detalhe' é opcional (ex.: '3 edições'); pode deixar vazio.",
+    "labels: as festas de música eletrônica que são da CIT. collabs: eventos de outros que fizemos em parceria. 'detalhe' é opcional (ex.: '3 edições'); pode deixar vazio.",
     "artistas: nomes que já tocaram com a gente. Marque \"destaque\": true nos maiores, que aparecem em letra grande.",
-    "Os números do topo (quantidade de labels e de artistas) são contados sozinhos a partir das listas."
+    "Os números do topo (labels, collabs e artistas) são contados sozinhos a partir das listas."
   ],
   "rotulo": "Vertical de música eletrônica",
   "titulo": "CIT Electronic Music",
-  "texto": "Labels próprias de música eletrônica em Vitória, com nomes de peso da cena nacional na pista.",
+  "texto": "Labels próprias e collabs de música eletrônica em Vitória, com nomes de peso da cena nacional na pista.",
   "labels": [
-    { "nome": "Day N Night", "detalhe": "3 edições" },
-    { "nome": "Signature", "detalhe": "" },
-    { "nome": "Brasa", "detalhe": "" },
-    { "nome": "Aura", "detalhe": "" },
-    { "nome": "Follow The Sun", "detalhe": "" }
+    {
+      "nome": "Day N Night",
+      "detalhe": "3 edições"
+    },
+    {
+      "nome": "Signature",
+      "detalhe": ""
+    },
+    {
+      "nome": "Follow The Sun",
+      "detalhe": ""
+    }
+  ],
+  "collabs": [
+    {
+      "nome": "Aura",
+      "detalhe": ""
+    },
+    {
+      "nome": "Sounds of Brazil",
+      "detalhe": ""
+    }
   ],
   "artistas": [
-    { "nome": "Antdot", "destaque": false },
-    { "nome": "Maz", "destaque": false },
-    { "nome": "Solarce Brothers", "destaque": false },
-    { "nome": "Kvsh", "destaque": false },
-    { "nome": "Unfazed", "destaque": false },
-    { "nome": "Ralk", "destaque": false },
-    { "nome": "Guido Santana", "destaque": false },
-    { "nome": "Victor Alc", "destaque": false },
-    { "nome": "Kiko Franco", "destaque": false },
-    { "nome": "Ariel B", "destaque": false },
-    { "nome": "Meca", "destaque": false }
+    {
+      "nome": "Antdot",
+      "destaque": false
+    },
+    {
+      "nome": "Maz",
+      "destaque": false
+    },
+    {
+      "nome": "Solarce Brothers",
+      "destaque": false
+    },
+    {
+      "nome": "Kvsh",
+      "destaque": false
+    },
+    {
+      "nome": "Unfazed",
+      "destaque": false
+    },
+    {
+      "nome": "Victor Alc",
+      "destaque": false
+    },
+    {
+      "nome": "Kiko Franco",
+      "destaque": false
+    },
+    {
+      "nome": "Meca",
+      "destaque": false
+    }
   ]
 }
