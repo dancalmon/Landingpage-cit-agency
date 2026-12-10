@@ -276,3 +276,15 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   .ano-publico:not(:empty)::after { display: block; margin-top: 3px; }
   .ano-lista li { grid-template-columns: 50px minmax(0, 1fr) auto; }
 }
+
+/* Perfil do público */
+.perfil { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.perfil li { display: grid; gap: 6px; align-content: start; padding: 18px 16px; border: 1px solid var(--linha); border-radius: var(--raio); background: rgba(16,16,16,.7); }
+.perfil strong { font-family: var(--fonte-titulo); font-weight: 900; font-size: clamp(1.6rem, 7vw, 2.6rem); line-height: 1; letter-spacing: -.01em; }
+.perfil span { font-size: .85rem; color: var(--texto-suave); }
+.perfil-sub { margin: 22px 0 10px; font-family: var(--fonte-dado); font-size: .7rem; letter-spacing: .16em; text-transform: uppercase; color: var(--texto-suave); }
+.perfil-curiosidades { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.perfil-curiosidades li { padding: 9px 16px; border-radius: 999px; background: var(--texto); color: #050505; font-size: .9rem; }
+.perfil-curiosidades strong { font-family: var(--fonte-titulo); font-weight: 900; }
+@media (min-width: 760px) { .perfil { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media print { .perfil li { break-inside: avoid; } }
