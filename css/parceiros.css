@@ -93,8 +93,8 @@ main, .topo, .rodape { position: relative; z-index: 1; }
 .case-p div { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 14px 14px; background: linear-gradient(transparent, rgba(0,0,0,.85)); }
 .case-p h3 { font-size: 1.05rem; font-weight: 800; }
 .case-p-marca { display: grid; place-items: center; background: radial-gradient(circle at 50% 35%, rgba(227,6,19,.35), transparent 65%), #0d0d0d; }
-.case-p img.case-p-logo { position: static; inset: auto; width: 74%; max-width: 300px; height: auto; object-fit: contain; align-self: start; margin-top: 18%; filter: drop-shadow(0 8px 24px rgba(0,0,0,.5)); }
-.case-p:hover img.case-p-logo { transform: scale(1.04); }
+.case-p img.case-p-logo { inset: auto; top: 12px; left: 12px; width: 40%; max-width: 200px; height: auto; object-fit: contain; z-index: 1; filter: drop-shadow(0 4px 14px rgba(0,0,0,.6)); }
+.case-p:hover img.case-p-logo { transform: none; }
 .case-p-nome { font-family: var(--fonte-titulo); font-weight: 800; font-size: clamp(1.5rem, 6vw, 2.6rem); line-height: .9; text-transform: uppercase; text-align: center; align-self: start; margin-top: 16%; }
 .case-p-nome small { display: block; margin-top: 8px; font-size: .75rem; letter-spacing: .3em; font-weight: 600; opacity: .7; }
 .case-p p { margin: 2px 0 0; font-size: .85rem; color: var(--texto-suave); }
