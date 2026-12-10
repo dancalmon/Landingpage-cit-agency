@@ -1,0 +1,39 @@
+/* Case CIT Electronic Music (página principal e parceiros) */
+.ele {
+  position: relative; overflow: hidden; isolation: isolate;
+  margin-top: 12px; padding: 22px 18px;
+  border: 1px solid var(--linha); border-radius: var(--raio);
+  background: #060606; color: var(--texto);
+}
+.ele::before, .ele::after {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  width: 140%; height: 2px; left: -20%; top: 30%;
+  background: linear-gradient(90deg, transparent, rgba(160,140,255,.55), transparent);
+  transform: rotate(-14deg); filter: blur(1px);
+  animation: ele-feixe 7s ease-in-out infinite alternate;
+}
+.ele::after { top: 70%; transform: rotate(9deg); background: linear-gradient(90deg, transparent, rgba(255,255,255,.35), transparent); animation-duration: 9s; }
+@keyframes ele-feixe { from { translate: -8% 0; opacity: .5; } to { translate: 8% 0; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .ele::before, .ele::after { animation: none; } }
+.ele > * { position: relative; }
+.ele-topo { display: grid; gap: 16px; }
+.ele-rotulo { margin: 0 0 6px; font-family: var(--fonte-dado); font-size: .7rem; letter-spacing: .16em; text-transform: uppercase; color: var(--texto-suave); }
+.ele h3 { margin: 0; font-family: var(--fonte-titulo); font-weight: 900; font-stretch: 112%; font-size: clamp(1.7rem, 7vw, 3rem); line-height: .95; text-transform: uppercase; letter-spacing: -.01em; }
+.ele-texto { margin: 10px 0 0; max-width: 46ch; color: var(--texto-suave); font-size: .95rem; }
+.ele-numeros { margin: 0; display: flex; gap: 8px; }
+.ele-numeros div { display: flex; flex-direction: column-reverse; padding: 10px 14px; border-radius: var(--raio); background: var(--texto); color: #050505; }
+.ele-numeros dd { margin: 0; font-family: var(--fonte-titulo); font-weight: 900; font-size: 1.8rem; line-height: 1; }
+.ele-numeros dt { font-family: var(--fonte-dado); font-size: .62rem; letter-spacing: .12em; text-transform: uppercase; color: #555; }
+.ele-sub { margin: 22px 0 8px; font-family: var(--fonte-dado); font-size: .7rem; letter-spacing: .16em; text-transform: uppercase; color: var(--texto-suave); }
+.ele-artistas { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 0; font-family: var(--fonte-titulo); font-weight: 800; font-size: clamp(1.05rem, 4.6vw, 1.7rem); line-height: 1.25; text-transform: uppercase; }
+.ele-artistas li:not(:last-child)::after { content: "/"; margin: 0 .45em; color: rgba(255,255,255,.3); font-weight: 400; }
+.ele-artistas li.grande { font-size: 1.35em; font-weight: 900; }
+.ele-labels { list-style: none; margin: 22px 0 0; padding: 16px 0 0; border-top: 1px solid var(--linha); display: flex; flex-wrap: wrap; gap: 8px; }
+.ele-labels li { display: inline-flex; align-items: baseline; gap: 8px; padding: 7px 14px; border: 1px solid var(--linha); border-radius: 999px; }
+.ele-labels strong { font-family: var(--fonte-titulo); font-weight: 800; font-size: .9rem; }
+.ele-labels span { font-family: var(--fonte-dado); font-size: .66rem; letter-spacing: .08em; text-transform: uppercase; color: var(--texto-suave); }
+@media (min-width: 760px) {
+  .ele { padding: 32px; }
+  .ele-topo { grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
+}
+@media print { .ele::before, .ele::after { animation: none; } .ele { break-inside: avoid; } }
