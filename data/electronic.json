@@ -35,6 +35,22 @@
   ],
   "artistas": [
     {
+      "nome": "Dubdogz",
+      "destaque": false
+    },
+    {
+      "nome": "Illusionize",
+      "destaque": false
+    },
+    {
+      "nome": "Ashibah",
+      "destaque": false
+    },
+    {
+      "nome": "Bhaskar",
+      "destaque": false
+    },
+    {
       "nome": "Antdot",
       "destaque": false
     },
