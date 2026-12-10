@@ -388,6 +388,7 @@ a.cal-linha:hover { border-color: var(--texto); transform: translateY(-1px); }
 .case-imagem img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .case-video img.foco-esq { object-position: left center; }
 .cor-vermelho { --cor: #e30613; }
+.case-video:hover img.case-logo { transform: none; }
 .case-imagem img.case-logo { inset: auto; top: 10px; left: 10px; width: 42%; max-width: 150px; height: auto; object-fit: contain; filter: drop-shadow(0 4px 12px rgba(0,0,0,.6)); }
 .case-marca img { width: 78%; max-width: 260px; height: auto; filter: drop-shadow(0 8px 24px rgba(0,0,0,.45)); }
 .case-marca-nome { font-family: var(--fonte-titulo); font-weight: 800; font-size: clamp(1.8rem, 6vw, 2.4rem); line-height: .9; letter-spacing: -.02em; text-transform: uppercase; }
