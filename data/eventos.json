@@ -79,6 +79,20 @@
       "arte": "assets/img/eventos/era-uma-vez.jpg",
       "link": "eventos/era-uma-vez/index.html",
       "link_texto": "Ver evento"
+    },
+    {
+      "nome": "Pedra Azul Country Festival",
+      "data": "2027-05-27",
+      "horario": "até 29/05",
+      "local": "Pedra Azul, Domingos Martins/ES",
+      "atracoes": [
+        "Zezé Di Camargo",
+        "Dino Fonseca"
+      ],
+      "cor": "azul",
+      "arte": "assets/img/eventos/pedra-azul-country.jpg",
+      "link": "https://www.pedraazulcountryfestival.com.br",
+      "link_texto": "Pré-venda"
     }
   ]
 }
